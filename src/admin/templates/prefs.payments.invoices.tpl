@@ -3,7 +3,7 @@
 {elseif $rgTemplateResetError|default:false}
 <div class="alert alert-danger">{lng p="rgtemplate_reset_err"}</div>
 {/if}
-<form action="{sessionurl file='prefs.payments.php' params="action=invoices&save=true"}" method="post" onsubmit="editor.submit();spin(this);" id="prefsForm">
+<form action="{sessionurl file='prefs.payments.php' params="action=invoices&save=true"}" method="post" onsubmit="spin(this);" id="prefsForm">
 	{csrffield}
 	<fieldset>
 		<legend>{lng p="invoices"}</legend>
@@ -39,20 +39,7 @@
 
 		<div class="mb-3 row">
 			<div class="col-sm-12">
-				<textarea name="rgtemplate" id="rgtemplate" class="plainTextArea" style="width:100%;height:500px;">{text value=$bm_prefs.rgtemplate allowEmpty=true}</textarea>
-				<script src="../clientlib/wysiwyg.js?{fileDateSig file="../../clientlib/wysiwyg.js"}"></script>
-				<script type="text/javascript" src="../clientlib/ckeditor/ckeditor.js?{fileDateSig file="../../clientlib/ckeditor/ckeditor.js"}"></script>
-				<script>
-					<!--
-					var editor = new htmlEditor('rgtemplate');
-					editor.height = 500;
-					editor.disableIntro = true;
-					editor.ckEditorPrefs.allowedContent = true;
-					editor.ckEditorPrefs.protectedSource = [ {literal}/\{[\s\S]*?\}/g{/literal} ];
-					editor.init();
-					registerLoadAction('editor.start()');
-					//-->
-				</script>
+				<textarea name="rgtemplate" id="rgtemplate" class="form-control font-monospace" style="width:100%;height:600px;font-size:13px;line-height:1.45;white-space:pre;" wrap="off" spellcheck="false">{text value=$bm_prefs.rgtemplate allowEmpty=true}</textarea>
 			</div>
 		</div>
 	</fieldset>
