@@ -39,7 +39,7 @@
 
 		<div class="mb-3 row">
 			<div class="col-sm-12">
-				<textarea name="rgtemplate" id="rgtemplate" class="form-control font-monospace" style="width:100%;height:600px;font-size:13px;line-height:1.45;white-space:pre;" wrap="off" spellcheck="false">{text value=$bm_prefs.rgtemplate allowEmpty=true}</textarea>
+				<textarea name="rgtemplate" id="rgtemplate" class="form-control font-monospace" style="width:100%;height:600px;font-size:13px;line-height:1.45;white-space:pre;" wrap="off" spellcheck="false">{$bm_prefs.rgtemplate|escape}</textarea>
 			</div>
 		</div>
 	</fieldset>
